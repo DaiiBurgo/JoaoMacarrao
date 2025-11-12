@@ -144,7 +144,7 @@ export const useKeyboardNavigation = (
     if (!container) return;
 
     const handleKeyDown = (event: KeyboardEvent) => {
-      const { key, shiftKey, ctrlKey, altKey } = event;
+      const { key, ctrlKey, altKey } = event;
 
       // Atalhos de navegação
       if (!ctrlKey && !altKey) {

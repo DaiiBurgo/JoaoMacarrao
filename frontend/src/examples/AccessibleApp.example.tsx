@@ -12,7 +12,7 @@ import {
   useKeyboardNavigation,
   useFocusTrap,
   useAriaAnnouncer,
-  useScreenReader,
+  // useScreenReader,
   useTextToSpeech,
 } from '../hooks';
 
@@ -121,7 +121,7 @@ function AccessibleModal({ isOpen, onClose }: { isOpen: boolean; onClose: () => 
 function AccessibleForm() {
   const [formData, setFormData] = useState({ name: '', email: '' });
   const { announceSuccess, announceError } = useAriaAnnouncer();
-  const { announce } = useScreenReader();
+  // const { announce } = useScreenReader();
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();

@@ -24,7 +24,10 @@ vi.mock('react-router-dom', async () => {
 });
 
 // Mock do confirm
-global.confirm = vi.fn(() => true);
+Object.defineProperty(window, 'confirm', {
+  value: vi.fn(() => true),
+  writable: true
+});
 
 const renderWithRouter = (component: React.ReactElement) => {
   return render(<BrowserRouter>{component}</BrowserRouter>);
@@ -145,12 +148,12 @@ describe('CartPage', () => {
       const clearButton = screen.getByText('Limpar Carrinho');
       fireEvent.click(clearButton);
       
-      expect(global.confirm).toHaveBeenCalledWith('Deseja realmente limpar o carrinho?');
+      expect(window.confirm).toHaveBeenCalledWith('Deseja realmente limpar o carrinho?');
       expect(mockClearCart).toHaveBeenCalled();
     });
 
     it('não deve limpar carrinho se usuário cancelar', () => {
-      (global.confirm as any).mockReturnValueOnce(false);
+      (window.confirm as any).mockReturnValueOnce(false);
       
       renderWithRouter(<CartPage />);
       

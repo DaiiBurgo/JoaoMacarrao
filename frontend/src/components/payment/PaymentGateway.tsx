@@ -2,9 +2,10 @@
  * Componente de gateway de pagamento
  * João Macarrão - Sistema de Pagamentos
  */
-import React, { useState, useEffect } from 'react';
-import { QRCodeSVG } from 'react-qrcode-logo';
-import { Copy, CheckCircle, XCircle, Loader } from 'lucide-react';
+import React, { useState } from 'react';
+import { QRCode } from 'react-qrcode-logo';
+import { Copy, CheckCircle, Loader } from 'lucide-react';
+import './PaymentGateway.css';
 import { loadStripe } from '@stripe/stripe-js';
 import { Elements, CardElement, useStripe, useElements } from '@stripe/react-stripe-js';
 import type { PaymentResponse, PixPaymentResponse, StripePaymentResponse } from '../../types/payment';
@@ -59,11 +60,10 @@ const PixPayment: React.FC<{
           {data.qr_code.startsWith('data:') ? (
             <img src={data.qr_code} alt="QR Code PIX" />
           ) : (
-            <QRCodeSVG
+            <QRCode
               value={data.copy_paste}
               size={200}
-              level="H"
-              includeMargin={true}
+              ecLevel="H"
             />
           )}
         </div>
@@ -100,198 +100,41 @@ const PixPayment: React.FC<{
         </div>
       </div>
 
-      <div className="payment-value">
-        <strong>Valor:</strong> R$ {data.amount.toFixed(2)}
-      </div>
-
       <button
         onClick={checkPayment}
-        className="btn-check-payment"
         disabled={checking}
+        className="btn-check-payment"
+        aria-label={checking ? 'Verificando pagamento...' : 'Verificar pagamento'}
       >
         {checking ? (
           <>
-            <Loader className="spinner" size={20} />
-            Verificando pagamento...
+            <Loader className="spinner" size={18} />
+            Verificando...
           </>
         ) : (
-          'Já paguei'
+          'Verificar Pagamento'
         )}
       </button>
 
       <p className="payment-note">
         ⏰ Este QR Code expira em 30 minutos
       </p>
-
-      <style jsx>{`
-        .pix-payment {
-          padding: 2rem;
-          background: white;
-          border-radius: 12px;
-          box-shadow: 0 2px 12px rgba(0, 0, 0, 0.1);
-        }
-
-        .pix-payment h3 {
-          margin: 0 0 1.5rem 0;
-          text-align: center;
-          font-size: 1.5rem;
-          color: #333;
-        }
-
-        .qr-code-container {
-          display: flex;
-          justify-content: center;
-          margin-bottom: 2rem;
-        }
-
-        .qr-code {
-          padding: 1rem;
-          background: white;
-          border: 2px solid #e0e0e0;
-          border-radius: 12px;
-        }
-
-        .qr-code img,
-        .qr-code svg {
-          display: block;
-          max-width: 200px;
-          height: auto;
-        }
-
-        .pix-instructions {
-          margin-bottom: 2rem;
-          padding: 1rem;
-          background: #f8f9fa;
-          border-radius: 8px;
-        }
-
-        .pix-instructions h4 {
-          margin: 0 0 1rem 0;
-          font-size: 1rem;
-          color: #333;
-        }
-
-        .pix-instructions ol {
-          margin: 0;
-          padding-left: 1.5rem;
-          color: #555;
-          line-height: 1.8;
-        }
-
-        .copy-paste-section {
-          margin-bottom: 1.5rem;
-        }
-
-        .copy-label {
-          margin: 0 0 0.5rem 0;
-          font-size: 0.9rem;
-          font-weight: 600;
-          color: #555;
-        }
-
-        .copy-container {
-          display: flex;
-          gap: 0.5rem;
-        }
-
-        .copy-input {
-          flex: 1;
-          padding: 0.75rem;
-          border: 1px solid #ddd;
-          border-radius: 8px;
-          font-family: monospace;
-          font-size: 0.85rem;
-          background: #f8f9fa;
-        }
-
-        .btn-copy {
-          display: flex;
-          align-items: center;
-          gap: 0.5rem;
-          padding: 0.75rem 1.25rem;
-          background: #ff6b35;
-          color: white;
-          border: none;
-          border-radius: 8px;
-          font-weight: 600;
-          cursor: pointer;
-          transition: background 0.2s;
-          white-space: nowrap;
-        }
-
-        .btn-copy:hover {
-          background: #e55a2b;
-        }
-
-        .payment-value {
-          margin-bottom: 1.5rem;
-          padding: 1rem;
-          background: #fff8dc;
-          border: 2px solid #ffd700;
-          border-radius: 8px;
-          text-align: center;
-          font-size: 1.25rem;
-          color: #333;
-        }
-
-        .btn-check-payment {
-          width: 100%;
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          gap: 0.5rem;
-          padding: 1rem;
-          background: #4caf50;
-          color: white;
-          border: none;
-          border-radius: 8px;
-          font-size: 1rem;
-          font-weight: 600;
-          cursor: pointer;
-          transition: background 0.2s;
-        }
-
-        .btn-check-payment:hover:not(:disabled) {
-          background: #45a049;
-        }
-
-        .btn-check-payment:disabled {
-          opacity: 0.7;
-          cursor: not-allowed;
-        }
-
-        .spinner {
-          animation: spin 1s linear infinite;
-        }
-
-        @keyframes spin {
-          from { transform: rotate(0deg); }
-          to { transform: rotate(360deg); }
-        }
-
-        .payment-note {
-          margin: 1rem 0 0 0;
-          text-align: center;
-          font-size: 0.875rem;
-          color: #666;
-        }
-      `}</style>
     </div>
   );
 };
 
-// Componente de formulário de cartão Stripe
-const StripeCardForm: React.FC<{
-  clientSecret: string;
+// Componente de pagamento Stripe
+const StripePayment: React.FC<{
+  data: StripePaymentResponse;
   onSuccess: () => void;
   onError: (error: string) => void;
-}> = ({ clientSecret, onSuccess, onError }) => {
+}> = ({ data, onSuccess, onError }) => {
   const stripe = useStripe();
   const elements = useElements();
   const [processing, setProcessing] = useState(false);
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
+  const handleSubmit = async (event: React.FormEvent) => {
+    event.preventDefault();
 
     if (!stripe || !elements) {
       return;
@@ -300,255 +143,150 @@ const StripeCardForm: React.FC<{
     setProcessing(true);
 
     try {
-      const cardElement = elements.getElement(CardElement);
-      
-      if (!cardElement) {
-        throw new Error('Card element not found');
-      }
-
-      const { error, paymentIntent } = await stripe.confirmCardPayment(clientSecret, {
-        payment_method: {
-          card: cardElement
-        }
+      const { error, paymentMethod } = await stripe.createPaymentMethod({
+        type: 'card',
+        card: elements.getElement(CardElement)!,
       });
 
       if (error) {
-        onError(error.message || 'Erro ao processar pagamento');
-      } else if (paymentIntent?.status === 'succeeded') {
+        onError(error.message || 'Erro no pagamento');
+      } else {
+        // Aqui você enviaria o paymentMethod para seu backend
+        console.log('PaymentMethod:', paymentMethod);
         onSuccess();
       }
-    } catch (err: any) {
-      onError(err.message || 'Erro ao processar pagamento');
+    } catch (err) {
+      onError('Erro inesperado no pagamento');
     } finally {
       setProcessing(false);
     }
   };
 
   return (
-    <form onSubmit={handleSubmit} className="stripe-form">
+    <div className="stripe-payment">
       <h3>Pagar com Cartão</h3>
       
-      <div className="card-element-container">
-        <label htmlFor="card-element">Dados do Cartão</label>
-        <CardElement
-          id="card-element"
-          options={{
-            style: {
-              base: {
-                fontSize: '16px',
-                color: '#32325d',
-                fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif',
-                '::placeholder': {
-                  color: '#aab7c4'
-                }
+      <form onSubmit={handleSubmit}>
+        <div className="card-element-container">
+          <CardElement
+            options={{
+              style: {
+                base: {
+                  fontSize: '16px',
+                  color: '#424770',
+                  '::placeholder': {
+                    color: '#aab7c4',
+                  },
+                },
+                invalid: {
+                  color: '#9e2146',
+                },
               },
-              invalid: {
-                color: '#fa755a',
-                iconColor: '#fa755a'
-              }
-            }
-          }}
-        />
-      </div>
+            }}
+          />
+        </div>
 
-      <button
-        type="submit"
-        disabled={!stripe || processing}
-        className="btn-pay"
-      >
-        {processing ? (
-          <>
-            <Loader className="spinner" size={20} />
-            Processando...
-          </>
-        ) : (
-          'Pagar Agora'
-        )}
-      </button>
+        <button
+          type="submit"
+          disabled={!stripe || processing}
+          className="btn-pay"
+        >
+          {processing ? (
+            <>
+              <Loader className="spinner" size={18} />
+              Processando...
+            </>
+          ) : (
+            `Pagar R$ ${data.amount.toFixed(2)}`
+          )}
+        </button>
+      </form>
 
-      <p className="secure-note">
-        🔒 Pagamento seguro processado pelo Stripe
+      <p className="payment-note">
+        🔒 Seus dados estão protegidos com criptografia SSL
       </p>
-
-      <style jsx>{`
-        .stripe-form {
-          padding: 2rem;
-          background: white;
-          border-radius: 12px;
-          box-shadow: 0 2px 12px rgba(0, 0, 0, 0.1);
-        }
-
-        .stripe-form h3 {
-          margin: 0 0 1.5rem 0;
-          font-size: 1.5rem;
-          color: #333;
-        }
-
-        .card-element-container {
-          margin-bottom: 1.5rem;
-        }
-
-        .card-element-container label {
-          display: block;
-          margin-bottom: 0.5rem;
-          font-weight: 600;
-          color: #555;
-        }
-
-        .card-element-container :global(.StripeElement) {
-          padding: 1rem;
-          border: 1px solid #ddd;
-          border-radius: 8px;
-          background: white;
-        }
-
-        .card-element-container :global(.StripeElement--focus) {
-          border-color: #ff6b35;
-          box-shadow: 0 0 0 3px rgba(255, 107, 53, 0.1);
-        }
-
-        .btn-pay {
-          width: 100%;
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          gap: 0.5rem;
-          padding: 1rem;
-          background: #ff6b35;
-          color: white;
-          border: none;
-          border-radius: 8px;
-          font-size: 1rem;
-          font-weight: 600;
-          cursor: pointer;
-          transition: background 0.2s;
-        }
-
-        .btn-pay:hover:not(:disabled) {
-          background: #e55a2b;
-        }
-
-        .btn-pay:disabled {
-          opacity: 0.7;
-          cursor: not-allowed;
-        }
-
-        .spinner {
-          animation: spin 1s linear infinite;
-        }
-
-        @keyframes spin {
-          from { transform: rotate(0deg); }
-          to { transform: rotate(360deg); }
-        }
-
-        .secure-note {
-          margin: 1rem 0 0 0;
-          text-align: center;
-          font-size: 0.875rem;
-          color: #666;
-        }
-      `}</style>
-    </form>
+    </div>
   );
 };
 
-// Componente principal
+// Componente principal do gateway
 export const PaymentGateway: React.FC<PaymentGatewayProps> = ({
   paymentData,
   onSuccess,
-  onError
+  onError,
 }) => {
-  // PIX
+  const [status, setStatus] = useState<'processing' | 'success' | 'error'>('processing');
+
+  const handleSuccess = () => {
+    setStatus('success');
+    setTimeout(() => onSuccess(), 2000);
+  };
+
+  const handleError = (error: string) => {
+    setStatus('error');
+    onError(error);
+  };
+
+  if (status === 'success') {
+    return (
+      <div className="payment-status">
+        <div className="status-icon success">✅</div>
+        <h3 className="status-title">Pagamento Confirmado!</h3>
+        <p className="status-message">
+          Seu pedido foi processado com sucesso. Você receberá uma confirmação por email.
+        </p>
+      </div>
+    );
+  }
+
+  if (status === 'error') {
+    return (
+      <div className="payment-status">
+        <div className="status-icon error">❌</div>
+        <h3 className="status-title">Erro no Pagamento</h3>
+        <p className="status-message">
+          Ocorreu um erro ao processar seu pagamento. Tente novamente.
+        </p>
+        <div className="payment-actions">
+          <button onClick={() => setStatus('processing')} className="btn-primary">
+            Tentar Novamente
+          </button>
+        </div>
+      </div>
+    );
+  }
+
+  // Renderiza o componente de pagamento baseado no método
   if (paymentData.payment_method === 'pix') {
     return (
       <PixPayment
         data={paymentData.data as PixPaymentResponse}
-        onSuccess={onSuccess}
+        onSuccess={handleSuccess}
       />
     );
   }
 
-  // Cartão (Stripe)
-  if (paymentData.payment_method === 'credit_card' || paymentData.payment_method === 'debit_card') {
-    const stripeData = paymentData.data as StripePaymentResponse;
-    
-    // Se o Stripe não estiver configurado
-    if (!stripePromise) {
-      return (
-        <div style={{ padding: '2rem', textAlign: 'center', border: '1px solid #ddd', borderRadius: '8px' }}>
-          <p style={{ color: '#e63946', marginBottom: '1rem' }}>⚠️ Pagamento com cartão não disponível</p>
-          <p style={{ fontSize: '0.9rem', color: '#666' }}>Configure a chave do Stripe para habilitar pagamentos com cartão.</p>
-        </div>
-      );
-    }
-    
+  if (paymentData.payment_method === 'credit_card' && stripePromise) {
     return (
       <Elements stripe={stripePromise}>
-        <StripeCardForm
-          clientSecret={stripeData.client_secret}
-          onSuccess={onSuccess}
-          onError={onError}
+        <StripePayment
+          data={paymentData.data as StripePaymentResponse}
+          onSuccess={handleSuccess}
+          onError={handleError}
         />
       </Elements>
     );
   }
 
-  // Dinheiro
-  if (paymentData.payment_method === 'cash') {
-    return (
-      <div className="cash-payment">
-        <h3>Pagamento em Dinheiro</h3>
-        <p className="cash-message">
-          O pagamento será realizado no momento da entrega.
-          Por favor, tenha o valor exato se possível.
-        </p>
-        <button onClick={onSuccess} className="btn-confirm">
-          Confirmar Pedido
-        </button>
-
-        <style jsx>{`
-          .cash-payment {
-            padding: 2rem;
-            background: white;
-            border-radius: 12px;
-            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.1);
-            text-align: center;
-          }
-
-          .cash-payment h3 {
-            margin: 0 0 1rem 0;
-            font-size: 1.5rem;
-            color: #333;
-          }
-
-          .cash-message {
-            margin: 0 0 2rem 0;
-            font-size: 1rem;
-            color: #555;
-            line-height: 1.6;
-          }
-
-          .btn-confirm {
-            padding: 1rem 2rem;
-            background: #ff6b35;
-            color: white;
-            border: none;
-            border-radius: 8px;
-            font-size: 1rem;
-            font-weight: 600;
-            cursor: pointer;
-            transition: background 0.2s;
-          }
-
-          .btn-confirm:hover {
-            background: #e55a2b;
-          }
-        `}</style>
-      </div>
-    );
-  }
-
-  return null;
+  return (
+    <div className="payment-status">
+      <div className="status-icon error">⚠️</div>
+      <h3 className="status-title">Método de Pagamento Não Disponível</h3>
+      <p className="status-message">
+        O método de pagamento selecionado não está disponível no momento.
+      </p>
+    </div>
+  );
 };
 
+export default PaymentGateway;

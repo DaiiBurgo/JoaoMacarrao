@@ -49,7 +49,7 @@ const AccessibilityToolbar: React.FC = () => {
     isSpeaking,
   } = useTextToSpeech();
 
-  const { shortcuts, showShortcutsHelp } = useAccessibilityShortcuts();
+  const { showShortcutsHelp } = useAccessibilityShortcuts();
 
   // Handlers
   const handleSpeak = () => {

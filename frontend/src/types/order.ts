@@ -36,6 +36,12 @@ export interface Dish {
   category: number;
   available: boolean;
   stock: number;
+  prepTime?: string;
+  ingredients?: string[];
+  allergens?: string[];
+  is_vegetarian?: boolean;
+  is_vegan?: boolean;
+  is_gluten_free?: boolean;
 }
 
 export interface OrderItem {

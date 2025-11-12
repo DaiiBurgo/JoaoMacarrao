@@ -1,5 +1,5 @@
 import React from 'react';
-import { MapPin, Clock, Phone, Mail, Instagram, Facebook, Youtube } from 'lucide-react';
+import { MapPin, Clock, Phone, Instagram } from 'lucide-react';
 import '../styles/footer.css';
 
 const Footer: React.FC = () => {

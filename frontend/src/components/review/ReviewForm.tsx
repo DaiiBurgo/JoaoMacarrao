@@ -54,7 +54,7 @@ export const ReviewForm: React.FC<ReviewFormProps> = ({
   };
 
   return (
-    <form onSubmit={handleSubmit} className="review-form">
+    <form onSubmit={handleSubmit} className="review-form" role="form">
       <h3>Avaliar {dishName}</h3>
 
       <div className="form-group">

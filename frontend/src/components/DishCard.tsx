@@ -1,30 +1,19 @@
 import React, { useState } from 'react';
-import { ShoppingCart, Volume2, Video, Star } from 'lucide-react';
+import { ShoppingCart, Volume2, Star } from 'lucide-react';
 import '../styles/dish-card.css';
 
-export interface Dish {
-  id: number;
-  name: string;
-  description: string;
-  price: number;
-  image?: string;
-  category?: string;
-  rating?: number;
-  prepTime?: string;
-}
+import type { Dish } from '../types/dish';
 
 interface DishCardProps {
   dish: Dish;
   onAddToCart?: (dish: Dish) => void;
   onPlayAudio?: (text: string) => void;
-  onPlayVideo?: (dishId: number) => void;
 }
 
 const DishCard: React.FC<DishCardProps> = ({
   dish,
   onAddToCart,
   onPlayAudio,
-  onPlayVideo,
 }) => {
   const [isAdding, setIsAdding] = useState(false);
   const [isPlayingAudio, setIsPlayingAudio] = useState(false);
@@ -54,11 +43,6 @@ const DishCard: React.FC<DishCardProps> = ({
     }
   };
 
-  const handlePlayVideo = () => {
-    if (onPlayVideo) {
-      onPlayVideo(dish.id);
-    }
-  };
 
   const formatPrice = (price: number) => {
     return price.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
@@ -93,13 +77,11 @@ const DishCard: React.FC<DishCardProps> = ({
         )}
         
         {/* Category Badge */}
-        {dish.category && (
-          <span className="dish-category-badge" aria-label={`Categoria: ${dish.category}`}>
-            {dish.category}
+          {dish.category_name && (
+          <span className="dish-category-badge" aria-label={`Categoria: ${dish.category_name}`}>
+            {dish.category_name}
           </span>
-        )}
-
-        {/* Prep Time Badge */}
+        )}        {/* Prep Time Badge */}
         {dish.prepTime && (
           <span className="dish-time-badge" aria-label={`Tempo de preparo: ${dish.prepTime}`}>
             ⏱️ {dish.prepTime}
@@ -148,17 +130,6 @@ const DishCard: React.FC<DishCardProps> = ({
           <span>Ouvir</span>
         </button>
 
-        {/* Video Button */}
-        <button
-          className="btn-action btn-video"
-          onClick={handlePlayVideo}
-          aria-label="Ver vídeo do preparo"
-          title="Ver vídeo do preparo"
-          disabled={!onPlayVideo}
-        >
-          <Video size={18} />
-          <span>Vídeo</span>
-        </button>
 
         {/* Add to Cart Button */}
         <button

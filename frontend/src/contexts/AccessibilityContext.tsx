@@ -3,8 +3,6 @@ import {
   AccessibilitySettings,
   AccessibilityConfig,
   DEFAULT_ACCESSIBILITY_SETTINGS,
-  LanguageCode,
-  VoiceGender,
 } from '../types/accessibility';
 import { accessibilityService } from '../services/accessibility.service';
 

@@ -14,7 +14,10 @@ vi.mock('../../../stores/cartStore', () => ({
 }));
 
 // Mock do confirm do window
-global.confirm = vi.fn(() => true);
+Object.defineProperty(window, 'confirm', {
+  value: vi.fn(() => true),
+  writable: true
+});
 
 describe('CartItem', () => {
   const mockUpdateQuantity = vi.fn();
@@ -29,8 +32,9 @@ describe('CartItem', () => {
       price: 35.90,
       image: 'https://example.com/spaghetti.jpg',
       category: 1,
-      is_available: true,
-      preparation_time: 30,
+      available: true,
+      stock: 10,
+      prepTime: '30 min',
       ingredients: ['Massa', 'Bacon', 'Ovos'],
       allergens: [],
       is_vegetarian: false,
@@ -91,7 +95,7 @@ describe('CartItem', () => {
     const decreaseButton = screen.getByLabelText('Diminuir quantidade');
     fireEvent.click(decreaseButton);
     
-    expect(global.confirm).toHaveBeenCalledWith('Deseja remover este item do carrinho?');
+    expect(window.confirm).toHaveBeenCalledWith('Deseja remover este item do carrinho?');
     expect(mockRemoveItem).toHaveBeenCalledWith(mockItem.dish.id);
   });
 

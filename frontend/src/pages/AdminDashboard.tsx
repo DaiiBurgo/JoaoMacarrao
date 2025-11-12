@@ -4,9 +4,9 @@
  */
 import React, { useState, useEffect } from 'react';
 import { 
-  Package, DollarSign, Users, Star, 
-  MessageSquare, TrendingUp, AlertCircle,
-  ShoppingBag, CheckCircle, Clock
+  DollarSign, Users, Star, 
+  MessageSquare, AlertCircle,
+  ShoppingBag, Clock
 } from 'lucide-react';
 import { adminService, type AdminStats } from '../services/admin.service';
 import { BarChart, Bar, LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts';
