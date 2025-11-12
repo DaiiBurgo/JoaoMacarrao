@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { MapPin, Play, Volume2, ChevronRight } from 'lucide-react';
+import { MapPin, Volume2, ChevronRight } from 'lucide-react';
 import DishCard from '../components/DishCard';
 import { useTextToSpeech } from '../hooks/useTextToSpeech';
 import { useCartStore } from '../stores/cartStore';
@@ -9,7 +9,6 @@ import '../styles/home-page.css';
 
 const HomePage: React.FC = () => {
   const [dishes, setDishes] = useState<Dish[]>([]);
-  const [isVideoPlaying, setIsVideoPlaying] = useState(false);
   const [loading, setLoading] = useState(true);
   const { speakText } = useTextToSpeech();
   const { addItem } = useCartStore();
