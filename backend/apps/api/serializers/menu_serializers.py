@@ -4,6 +4,7 @@ João Macarrão - Sistema de Cardápio
 """
 from rest_framework import serializers
 from apps.core.models import Category, Dish
+from apps.core.utils import get_media_url
 
 
 class CategorySerializer(serializers.ModelSerializer):
@@ -42,6 +43,7 @@ class DishSerializer(serializers.ModelSerializer):
         write_only=True
     )
     is_available = serializers.ReadOnlyField()
+    image = serializers.SerializerMethodField()
     
     class Meta:
         model = Dish
@@ -79,6 +81,10 @@ class DishSerializer(serializers.ModelSerializer):
                 "O estoque não pode ser negativo."
             )
         return value
+        
+    def get_image(self, obj):
+        """Retorna URL absoluta da imagem"""
+        return get_media_url(str(obj.image)) if obj.image else None
 
 
 class DishListSerializer(serializers.ModelSerializer):
@@ -87,6 +93,7 @@ class DishListSerializer(serializers.ModelSerializer):
     Mais performático para listas grandes.
     """
     category_name = serializers.CharField(source='category.name', read_only=True)
+    image = serializers.SerializerMethodField()
     
     class Meta:
         model = Dish
@@ -103,4 +110,8 @@ class DishListSerializer(serializers.ModelSerializer):
             'stock',
             'is_available'
         ]
+        
+    def get_image(self, obj):
+        """Retorna URL absoluta da imagem"""
+        return get_media_url(str(obj.image)) if obj.image else None
 

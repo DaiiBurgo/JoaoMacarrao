@@ -5,7 +5,7 @@ import { useAccessibility } from '../contexts/AccessibilityContext';
  * Hook personalizado para controle de leitura simplificada
  */
 export const useSimplifiedReading = () => {
-  const { settings, toggleSimplifiedReading, updateSettings } = useAccessibility();
+  const { settings, toggleSimplifiedReading } = useAccessibility();
 
   /**
    * Ativa o modo de leitura simplificada

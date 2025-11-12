@@ -16,7 +16,7 @@ export const DishDetailPage: React.FC = () => {
   const navigate = useNavigate();
   const { addItem } = useCartStore();
 
-  const [dish, setDish] = useState<Dish | null>(null);
+  const [dish] = useState<Dish | null>(null);
   const [loading, setLoading] = useState(true);
   const [quantity, setQuantity] = useState(1);
   const [showReviewForm, setShowReviewForm] = useState(false);

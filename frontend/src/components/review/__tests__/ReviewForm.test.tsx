@@ -72,7 +72,7 @@ describe('ReviewForm', () => {
     fireEvent.change(textarea, { target: { value: 'Excelente prato!' } });
 
     expect(textarea).toHaveValue('Excelente prato!');
-    expect(screen.getByText('17/500')).toBeInTheDocument();
+    expect(screen.getByText('16/500')).toBeInTheDocument();
   });
 
   it('deve limitar o comentário a 500 caracteres', () => {
@@ -98,20 +98,30 @@ describe('ReviewForm', () => {
       />
     );
 
-    // Seleciona avaliação (simula clique na estrela)
-    // Como o ReviewStars é interativo, vamos simular a mudança
-    const form = screen.getByRole('form') || screen.getByText('Enviar Avaliação').closest('form');
-    
-    // Encontra o componente de estrelas e simula a seleção
-    // Nota: Isso pode precisar ser ajustado dependendo da implementação do ReviewStars
+    // Simula seleção de rating clicando na primeira estrela
+    const firstStar = screen.getByLabelText('1 estrelas');
+    fireEvent.click(firstStar);
 
     const textarea = screen.getByPlaceholderText('Conte-nos sobre sua experiência...');
     fireEvent.change(textarea, { target: { value: 'Muito bom!' } });
 
     const submitButton = screen.getByText('Enviar Avaliação');
     
-    // Como precisamos de rating > 0, vamos testar se o botão está desabilitado inicialmente
-    expect(submitButton).toBeDisabled();
+    // Agora o botão deve estar habilitado
+    expect(submitButton).not.toBeDisabled();
+    
+    // Simula o envio
+    fireEvent.click(submitButton);
+
+    await waitFor(() => {
+      expect(reviewService.createReview).toHaveBeenCalledWith({
+        dish: dishId,
+        rating: 1,
+        comment: 'Muito bom!'
+      });
+    });
+
+    expect(mockOnSuccess).toHaveBeenCalledTimes(1);
   });
 
   it('deve chamar onCancel ao clicar em Cancelar', () => {

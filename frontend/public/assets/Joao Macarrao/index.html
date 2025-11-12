@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cardápio Digital</title>
+  <style>
+    body {
+      font-family: "Poppins", sans-serif;
+      background-color: #000000;
+      margin: 0;
+      padding: 0;
+      color: #333;
+    }
+
+    header {
+      text-align: center;
+      background-color: #383838;
+      color: white;
+      padding: 2rem 1rem;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 2.2rem;
+    }
+
+    section {
+      margin-bottom: 3rem;
+    }
+
+    .section-title {
+      background-color: #d6b628;
+      color: white;
+      padding: 1rem;
+      text-align: center;
+      font-size: 1.5rem;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+      padding: 2rem;
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    .card {
+      background: white;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .card:hover {
+      transform: scale(1.03);
+      box-shadow: 0 6px 12px rgba(0,0,0,0.2);
+    }
+
+    .card img {
+      width: 100%;
+      height: 400px;
+      object-fit: cover;
+    }
+
+    .card-content {
+      padding: 1rem;
+      text-align: center;
+    }
+
+    .card-content h3 {
+      margin: 0.5rem 0;
+      color: #222;
+    }
+
+    .card-content p {
+      font-size: 0.95rem;
+      color: #555;
+    }
+
+    .price {
+      margin-top: 0.8rem;
+      font-weight: bold;
+      color: #d62828;
+      font-size: 1.1rem;
+    }
+
+    footer {
+      text-align: center;
+      padding: 1rem;
+      background-color: #d6b628;
+      color: white;
+      font-size: 0.9rem;
+    }
+
+    .card-content {
+       display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        text-align: center;
+        padding: 0.4rem 0.8rem; /* padding menor */
+        min-height: 150px; /* ajusta altura mínima para padronizar */
+    }
+
+    .card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .menu-section {
+      margin-bottom: 2rem;
+    }
+
+    .section-header {
+      background-color: #d4af37; /* amarelo */
+      color: #fff;
+      font-weight: bold;
+      justify-content: center;
+      padding: 1rem 2rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      border-radius: 12px;
+      transition: background-color 0.3s;
+    }
+
+    .section-header:hover {
+      background-color: #c29a2e;
+    }
+
+    /* conteúdo inicialmente oculto */
+    .section-content {
+      max-height: 0;
+      opacity: 0;
+      overflow: hidden;
+      transform: translateY(-10px);
+      transition: max-height 0.6s ease, opacity 0.4s ease, transform 0.4s ease;
+    }
+
+    .menu-section.active .section-content {
+      max-height: 2000px; /* ajuste conforme necessário */
+      opacity: 1;
+      transform: translateY(0);
+      margin-top: 1rem;
+    }
+
+    /* classe quando aberta */
+    .section-content.active {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      opacity: 1;
+      transform: translateY(0);
+      margin-top: 1rem;
+    }
+    
+
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Cardápio do João Macarrão</h1>
+    <p>Explore nossos pratos deliciosos</p>
+  </header>
+
+  <!-- ENTRADAS -->
+<section class="menu-section">
+  <!-- Cabeçalho da seção que será o botão -->
+  <div class="section-header" onclick="toggleSection(this)">
+    <div class="section-title">🍽️ Entradas</div>   
+  </div>
+
+  <!-- Conteúdo (cards) que será exibido/ocultado -->
+    <div class="section-content">
+      <!--GRID 1 DAS ENTRADAS--> 
+      <div class="menu-grid">
+        <div class="card">
+          <img src="imagens/entradinhadojoao.png" alt="Entradinha do João">
+          <div class="card-content">
+            <h3>Entradinha do João</h3>
+            <p>Canapés de focaccia nos sabores: Antepasto de berinjela, Tomate confit e Molho pesto finalizado com parmesão.</p>
+            <div class="price">R$ 14,99</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <img src="imagens/burrata.png" alt="Burrata">
+          <div class="card-content">
+            <h3>Burrata</h3>
+            <p>Burrata acompanhada de molho pesto, toate e confit e focaccia.</p>
+            <div class="price">R$ 49,99</div>
+          </div>
+        </div>
+      
+
+        <div class="card">
+          <img src="imagens/polentafrita.png" alt="Polenta Frita">
+          <div class="card-content">
+            <h3>Polenta Frita</h3>
+            <p>Polenta frita com parmesão ralado.</p>
+            <div class="price">R$ 30,99</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <img src="imagens/batatasfritas.png" alt="Batatas Fritas">
+          <div class="card-content">
+            <h3>Fritas</h3>
+            <p>Batatas Fritas, sequinhas e crocantes.</p>
+            <div class="price">R$ 25,99</div>
+          </div>
+        </div>
+      </div>
+
+      <!--GRID 2 DAS ENTRADAS-->
+      <div class="menu-grid">
+        <div class="card">
+          <img src="imagens/fritascatupiry.png" alt="Fritas com catupiry e bacon">
+          <div class="card-content">
+            <h3>Fritas com catupiry e bacon</h3>
+            <p>Batatas fritas bem crocantes, catupiry e bits de bacon da casa</p>
+            <div class="price">R$ 34,99</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <img src="imagens/nuggets.png" alt="Nuggets">
+          <div class="card-content">
+            <h3>Nuggets</h3>
+            <p>Nuggets de frango sequinhos e saborosos 12 unidades.</p>
+            <div class="price">R$ 30,99</div>
+          </div>
+        </div>
+      
+
+        <div class="card">
+          <img src="imagens/torresmofrito.png" alt="Torresmo Frito">
+          <div class="card-content">
+            <h3>Torresmo Frito</h3>
+            <p>Torresmos fritos, sequinhos e crocantes.</p>
+            <div class="price">R$ 49,99</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+  <!-- PRATOS PRINCIPAIS -->
+<section class="menu-section">
+  <!-- Cabeçalho da seção que será o botão -->
+  <div class="section-header" onclick="toggleSection(this)">
+    <div class="section-title">🍲 Pasta Fresca - Espaguete, Talharim ou Macarroni</div>   
+  </div>
+
+  <!-- Conteúdo (cards) que será exibido/ocultado -->
+    <div class="section-content">
+    <!--GRID 1 DOS PRATOS PRINCIPAIS-->
+    <div class="menu-grid">
+      <div class="card">
+        <img src="imagens/mmolho.png" alt="Macarrão ao molho">
+        <div class="card-content">
+          <h3>Ao molho</h3>
+          <p>Molho de tomate caseiro.</p>
+          <div class="price">R$ 33,99</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="imagens/mmolhobranco.png" alt="Macarrão ao molho branco">
+        <div class="card-content">
+          <h3>Molho branco</h3>
+          <p>Molho branco caseiro.</p>
+          <div class="price">R$ 33,99</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="imagens/mcarretiera.png" alt="Macarrão a carretiera">
+        <div class="card-content">
+          <h3>A carretiera</h3>
+          <p>Alho, azeite, pimenta dedo de moça, salsinha e raspas de limão.</p>
+          <div class="price">R$ 35,99</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="imagens/mquattroformaggi.png" alt="Macarrão quatro formaggi">
+        <div class="card-content">
+          <h3>Quattro Formaggi</h3>
+          <p>Molho branco caseiro.</p>
+          <div class="price">R$ 40,99</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="imagens/msiciliana.png" alt="Macarrão siciliana">
+        <div class="card-content">
+          <h3>Siciliana</h3>
+          <p>Azeitonas pretas, alcaparras, aliche e pimenta dedo de moça.</p>
+          <div class="price">R$ 39,99</div>
+        </div>
+      </div>
+
+            <div class="card">
+        <img src="imagens/mputanesca.png" alt="Macarrão Putanesca">
+        <div class="card-content">
+          <h3>Putanesca</h3>
+          <p>Molho de tomate caseiro, azeitonas pretas, alcaparras, aliche e pimenta dedo de moça.</p>
+          <div class="price">R$ 39,99</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="imagens/mcenere.png" alt="Macarrão Cenere">
+        <div class="card-content">
+          <h3>Cenere</h3>
+          <p>Molho de gorgonzola e azeitonas pretas.</p>
+          <div class="price">R$ 40,99</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="imagens/mpesto.png" alt="Macarrão a Pesto">
+        <div class="card-content">
+          <h3>Pesto</h3>
+          <p>Molho de pesto de espinafre e manjericão.</p>
+          <div class="price">R$ 41,99</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="imagens/mcurry.png" alt="Macarrão Curry">
+        <div class="card-content">
+          <h3>Curry</h3>
+          <p>Molho curry da casa, gergelim e cebolinha para finalizar.</p>
+          <div class="price">R$ 40,99</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="imagens/mcarbonara.png" alt="Macarrão Carbonara">
+        <div class="card-content">
+          <h3>Carbonara (consultar disponibilidade)</h3>
+          <p>Molho feito com ovos, parmesão e bacon.</p>
+          <div class="price">R$ 54,99</div>
+        </div>
+      </div>
+    </div>
+        </div>
+    </div>
+  </div>
+  </section>
+
+  <section class="menu-section">
+  <!-- Cabeçalho da seção que será o botão -->
+  <div class="section-header" onclick="toggleSection(this)">
+    <div class="section-title">🍝 Nhoque - Tradicional, vegano, e sem gluten</div>   
+  </div>
+
+  <!-- Conteúdo (cards) que será exibido/ocultado -->
+    <div class="section-content">
+      <!--GRID 2 DOS PRATOS PRINCIPAIS-->
+    <div class="menu-grid">
+      <div class="card">
+        <img src="imagens/nmolho.png" alt="Nhoque ao molho">
+        <div class="card-content">
+          <h3>Ao molho</h3>
+          <p>Molho de tomate caseiro.</p>
+          <div class="price">R$ 35,99</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="imagens/nmolhobranco.png" alt="Nhoque ao molho branco">
+        <div class="card-content">
+          <h3>Molho branco</h3>
+          <p>Molho branco caseiro.</p>
+          <div class="price">R$ 35,99</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="imagens/ncarretiera.png" alt="Nhoque a carretiera">
+        <div class="card-content">
+          <h3>A carretiera</h3>
+          <p>Alho, azeite, pimenta dedo de moça, salsinha e raspas de limão.</p>
+          <div class="price">R$ 37,99</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="imagens/nquattroformagi.png" alt="Nhoque quatro formaggi">
+        <div class="card-content">
+          <h3>Quattro Formaggi</h3>
+          <p>Molho branco caseiro.</p>
+          <div class="price">R$ 42,99</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="imagens/nsiciliana.png" alt="Nhoque siciliana">
+        <div class="card-content">
+          <h3>Siciliana</h3>
+          <p>Azeitonas pret as, alcaparras, aliche e pimenta dedo de moça.</p>
+          <div class="price">R$ 41,99</div>
+        </div>
+      </div>
+
+            <div class="card">
+        <img src="imagens/nputanesca.png" alt="Nhoque Putanesca">
+        <div class="card-content">
+          <h3>Putanesca</h3>
+          <p>Molho de tomate caseiro, azeitonas pretas, alcaparras, aliche e pimenta dedo de moça.</p>
+          <div class="price">R$ 41,99</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="imagens/ncenere.png" alt="Nhoque Cenere">
+        <div class="card-content">
+          <h3>Cenere</h3>
+          <p>Molho de gorgonzola e azeitonas pretas.</p>
+          <div class="price">R$ 42,99</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="imagens/npesto.png" alt="Nhoque a Pesto">
+        <div class="card-content">
+          <h3>Pesto</h3>
+          <p>Molho de pesto de espinafre e manjericão.</p>
+          <div class="price">R$ 43,99</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="imagens/ncurry.png" alt="Nhoque Curry">
+        <div class="card-content">
+          <h3>Curry</h3>
+          <p>Molho curry da casa, gergelim e cebolinha para finalizar.</p>
+          <div class="price">R$ 42,99</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="imagens/ncarbonara.png" alt="Nhoque Carbonara">
+        <div class="card-content">
+          <h3>Carbonara (consultar disponibilidade)</h3>
+          <p>Molho feito com ovos, parmesão e bacon.</p>
+          <div class="price">R$ 56,99</div>
+        </div>
+      </div>
+    </div>
+            </div>
+    </div>
+  </div>
+  </section>
+
+    <section class="menu-section">
+  <!-- Cabeçalho da seção que será o botão -->
+  <div class="section-header" onclick="toggleSection(this)">
+    <div class="section-title">🍝 Canelone</div>   
+  </div>
+
+  <!-- Conteúdo (cards) que será exibido/ocultado -->
+    <div class="section-content">
+      <!--GRID 2 DOS PRATOS PRINCIPAIS-->
+    <div class="menu-grid">
+      <div class="card">
+        <img src="imagens/cpresuntoequeijo.png" alt="Canelone Presunto e Queijo">
+        <div class="card-content">
+          <h3>Presunto e Queijo</h3>
+          <p>Massa fresca enrolada e recheada com presunto e queijo, ao molho artesanal de tomate e queijo ralado.</p>
+          <div class="price">R$ 40,99</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="imagens/ctomateseco.png" alt="Canelone Tomate Seco">
+        <div class="card-content">
+          <h3>Tomate seco</h3>
+          <p>Massa fresca enrolada e recheada com tomate seco, ricota e queijo, ao molho pesto e queijo ralado..</p>
+          <div class="price">R$ 40,99</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="imagens/cragudecostela.png" alt="Canelone Ragú de Costela">
+        <div class="card-content">
+          <h3>Ragú de Costela</h3>
+          <p>Massa fresca enrolada e recheada com ragu de costela e queijo, ao molho artesanal de tomate e queijo ralado</p>
+          <div class="price">R$ 40,99</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="imagens/clinguica.png" alt="Canelone Linguiça">
+        <div class="card-content">
+          <h3>Linguiça</h3>
+          <p>Massa fresca enrolada e recheada com linguiça e queijo, ao molho artesanal de tomate e queijo ralado</p>
+          <div class="price">R$ 40,99</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="imagens/ccogumelo.png" alt="Canelone cogumelo">
+        <div class="card-content">
+          <h3>Mix de Cogumelos</h3>
+          <p>Massa fresca enrolada e recheada com shimeji, cogumelo paris e portobello, queijo e catupiry, ao molho branco e queijo gratinado.</p>
+          <div class="price">R$ 42,99</div>
+        </div>
+      </div>
+
+            <div class="card">
+        <img src="imagens/cquattroformaggi.png" alt="Quattro formaggi">
+        <div class="card-content">
+          <h3>Quattro formaggi</h3>
+          <p>Massa fresca enrolada e recheada com queijo, ao molho artesanal de queijos muçarela, prato, gorgonzola e parmesão.</p>
+          <div class="price">R$ 42,99</div>
+        </div>
+      </div>
+    </div>
+            </div>
+    </div>
+  </div>
+  </section>
+
+  <section class="menu-section">
+  <!-- Cabeçalho da seção que será o botão -->
+  <div class="section-header" onclick="toggleSection(this)">
+    <div class="section-title">🥞 Panqueca</div>   
+  </div>
+
+  <!-- Conteúdo (cards) que será exibido/ocultado -->
+    <div class="section-content">
+      <!--GRID 2 DOS PRATOS PRINCIPAIS-->
+    <div class="menu-grid">
+      <div class="card">
+        <img src="imagens/pcarneequeijo.png" alt="Panqueca Carne e Queijo">
+        <div class="card-content">
+          <h3>Carne e Queijo</h3>
+          <p>Massa de panqueca recheada de carne e queijo, coberta por molho de tomate e queijo gratinado.</p>
+          <div class="price">R$ 40,99</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="imagens/pfrangocatupiry.png" alt="Panqueca Frango com Catupiry">
+        <div class="card-content">
+          <h3>Frango com Catupiry</h3>
+          <p>Massa de panqueca recheada de frango e catupiry cremoso, coberta por molho de tomate e queijo gratinado</p>
+          <div class="price">R$ 40,99</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="imagens/ppresuntoequeijo.png" alt="Panqueca Presunto e Queijo">
+        <div class="card-content">
+          <h3>Presunto e queijo</h3>
+          <p>Massa de panqueca recheada de presunto e queijo, coberta por molho de tomate e queijo ralado.</p>
+          <div class="price">R$ 40,99</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="imagens/pmixcogumelos.png" alt="Panqueca Mix de Cogumelos">
+        <div class="card-content">
+          <h3>Mix de cogumelos</h3>
+          <p>Massa fresca enrolada e recheada com linguiça e queijo, ao molho artesanal de tomate e queijo ralado</p>
+          <div class="price">R$ 40,99</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="imagens/ccogumelo.png" alt="Canelone cogumelo">
+        <div class="card-content">
+          <h3>Mix de Cogumelos</h3>
+          <p>Massa fresca enrolada e recheada com shimeji, cogumelo paris e portobello, queijo e catupiry, ao molho branco e queijo gratinado.</p>
+          <div class="price">R$ 42,99</div>
+        </div>
+      </div>
+
+            <div class="card">
+        <img src="imagens/cquattroformaggi.png" alt="Quattro formaggi">
+        <div class="card-content">
+          <h3>Quattro formaggi</h3>
+          <p>Massa fresca enrolada e recheada com queijo, ao molho artesanal de queijos muçarela, prato, gorgonzola e parmesão.</p>
+          <div class="price">R$ 42,99</div>
+        </div>
+      </div>
+    </div>
+            </div>
+    </div>
+  </div>
+  </section>
+
+  <section class="menu-section">
+  <!-- Cabeçalho da seção que será o botão -->
+  <div class="section-header" onclick="toggleSection(this)">
+    <div class="section-title">🥤 Bebidas</div>   
+  </div>
+
+  <!-- Conteúdo (cards) que será exibido/ocultado -->
+    <div class="section-content">
+    <div class="menu-grid">
+      <div class="card">
+        <img src="imagens/agua.png" alt="Agua">
+        <div class="card-content">
+          <h3>Agua Mineral sem gás</h3>
+          <div class="price">R$ 5,00</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="imagens/cocacola.png" alt="Coca-Cola">
+        <div class="card-content">
+          <h3>Coca-Cola</h3>
+          <div class="price">R$ 7,00</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="imagens/sprite.png" alt="Sprite">
+        <div class="card-content">
+          <h3>Soda</h3>
+          <div class="price">R$ 7,00</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="imagens/sucodelaranja.png" alt="sucodelaranja">
+        <div class="card-content">
+          <h3>Suco Natural de Laranja</h3>
+          <div class="price">R$ 10,00</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="imagens/heineken.png" alt="Heineken">
+        <div class="card-content">
+          <h3>Heineken</h3>
+          <div class="price">R$ 8,00</div>
+        </div>
+      </div>
+  </section>
+
+  <footer>
+    © 2025 Restaurante João Macarrão — Todos os direitos reservados.
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>

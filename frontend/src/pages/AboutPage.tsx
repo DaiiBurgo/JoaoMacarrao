@@ -10,11 +10,29 @@ const AboutPage: React.FC = () => {
     <div className="about-page">
       {/* Hero Section */}
       <section className="about-hero">
+        <div className="hero-overlay"></div>
         <div className="about-hero-content">
           <h1>Nossa História</h1>
           <p className="hero-subtitle">
             Tradição italiana encontra o frescor do litoral
           </p>
+        </div>
+        
+        {/* Decorative Elements */}
+        <div className="hero-decoration" aria-hidden="true">
+          <div className="decoration-wave"></div>
+          <div className="decoration-bubbles">
+            <span className="bubble bubble-1">🍝</span>
+            <span className="bubble bubble-2">🦐</span>
+            <span className="bubble bubble-3">🐚</span>
+            <span className="bubble bubble-4">🦑</span>
+            <span className="bubble bubble-5">🐟</span>
+            <span className="bubble bubble-6">🍤</span>
+            <span className="bubble bubble-7">🦞</span>
+            <span className="bubble bubble-8">🐙</span>
+            <span className="bubble bubble-9">🦀</span>
+            <span className="bubble bubble-10">🌊</span>
+          </div>
         </div>
       </section>
 
@@ -150,14 +168,56 @@ const AboutPage: React.FC = () => {
         /* Hero Section */
         .about-hero {
           position: relative;
-          min-height: 400px;
+          min-height: 600px;
           display: flex;
           align-items: center;
           justify-content: center;
-          background: linear-gradient(135deg, #001f3f 0%, #0074D9 50%, #39CCCC 100%);
-          color: white;
+          /* Gradiente oceânico: do azul profundo ao azul claro */
+          background: linear-gradient(180deg, 
+            #001f3f 0%,     /* Azul marinho profundo */
+            #0074D9 35%,    /* Azul oceano médio */
+            #39CCCC 65%,    /* Azul turquesa */
+            #7FDBFF 100%    /* Azul claro do horizonte */
+          );
+          color: #001f3f; /* Azul marinho */
           padding: 4rem 1.5rem;
           text-align: center;
+          overflow: hidden;
+        }
+
+        .hero-overlay {
+          position: absolute;
+          top: 0;
+          left: 0;
+          right: 0;
+          bottom: 0;
+          /* Efeito de ondas do mar */
+          background-image: 
+            /* Ondas sutis */
+            radial-gradient(ellipse 800px 300px at 50% 100%, rgba(127, 219, 255, 0.3) 0%, transparent 100%),
+            radial-gradient(ellipse 600px 200px at 30% 80%, rgba(57, 204, 204, 0.2) 0%, transparent 100%),
+            radial-gradient(ellipse 700px 250px at 70% 90%, rgba(0, 116, 217, 0.2) 0%, transparent 100%),
+            /* Textura de espuma */
+            url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23FFFFFF' fill-opacity='0.03'%3E%3Ccircle cx='20' cy='20' r='2'/%3E%3Ccircle cx='40' cy='30' r='3'/%3E%3Ccircle cx='60' cy='25' r='2'/%3E%3Ccircle cx='80' cy='35' r='2.5'/%3E%3Ccircle cx='30' cy='50' r='2'/%3E%3Ccircle cx='70' cy='55' r='3'/%3E%3Ccircle cx='50' cy='70' r='2'/%3E%3Ccircle cx='85' cy='65' r='2'/%3E%3Ccircle cx='15' cy='80' r='2.5'/%3E%3C/g%3E%3C/svg%3E");
+          opacity: 1;
+          z-index: 0;
+          animation: oceanMovement 20s ease-in-out infinite;
+        }
+
+        /* Animação de movimento oceânico */
+        @keyframes oceanMovement {
+          0%, 100% {
+            transform: translateY(0) scale(1);
+          }
+          50% {
+            transform: translateY(-10px) scale(1.02);
+          }
+        }
+
+        .about-hero-content {
+          position: relative;
+          z-index: 2;
+          max-width: 900px;
         }
 
         .about-hero-content h1 {
@@ -173,7 +233,153 @@ const AboutPage: React.FC = () => {
           font-family: var(--font-accent);
           font-size: 1.5rem;
           font-style: italic;
-          color: var(--color-cream);
+          color: #001f3f; /* Azul marinho */
+          text-shadow: none; /* Garantir que não há outline */
+        }
+
+        /* Hero Decorations */
+        .hero-decoration {
+          position: absolute;
+          top: 0;
+          left: 0;
+          right: 0;
+          bottom: 0;
+          pointer-events: none;
+          z-index: 1;
+        }
+
+        .decoration-wave {
+          position: absolute;
+          bottom: 0;
+          left: 0;
+          width: 100%;
+          height: 150px;
+          z-index: 1;
+        }
+
+        /* Ondas animadas do mar */
+        .decoration-wave::before,
+        .decoration-wave::after {
+          content: '';
+          position: absolute;
+          bottom: 0;
+          left: 0;
+          width: 200%;
+          height: 100%;
+          background-repeat: repeat-x;
+          animation: waveAnimation 25s linear infinite;
+        }
+
+        .decoration-wave {
+          background-image: 
+            url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0,70 Q25,40 50,70 T100,70 L100,100 L0,100 Z' fill='rgba(255,255,255,0.1)'/%3E%3C/svg%3E");
+          background-repeat: repeat-x;
+          animation: waveAnimation 30s linear infinite reverse;
+        }
+
+        .decoration-wave::before {
+          background-image: 
+            url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0,50 Q25,20 50,50 T100,50 L100,100 L0,100 Z' fill='rgba(255,255,255,0.3)'/%3E%3C/svg%3E");
+          animation-delay: 0s;
+        }
+
+        .decoration-wave::after {
+          background-image: 
+            url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0,60 Q25,30 50,60 T100,60 L100,100 L0,100 Z' fill='rgba(255,255,255,0.2)'/%3E%3C/svg%3E");
+          animation-delay: -12.5s;
+        }
+
+        @keyframes waveAnimation {
+          0% { transform: translateX(0); }
+          100% { transform: translateX(-50%); }
+        }
+
+        /* Bolhas decorativas */
+        .decoration-bubbles {
+          position: absolute;
+          top: 0;
+          left: 0;
+          right: 0;
+          bottom: 0;
+          pointer-events: none;
+        }
+
+        .bubble {
+          position: absolute;
+          font-size: 2rem;
+          opacity: 0.6;
+          animation: bubbleFloat 15s ease-in-out infinite;
+        }
+
+        .bubble-1 {
+          top: 20%;
+          left: 10%;
+          animation-delay: 0s;
+        }
+
+        .bubble-2 {
+          top: 60%;
+          right: 15%;
+          animation-delay: -5s;
+        }
+
+        .bubble-3 {
+          top: 40%;
+          left: 80%;
+          animation-delay: -10s;
+        }
+
+        .bubble-4 {
+          top: 15%;
+          right: 25%;
+          animation-delay: -2s;
+        }
+
+        .bubble-5 {
+          top: 70%;
+          left: 20%;
+          animation-delay: -7s;
+        }
+
+        .bubble-6 {
+          top: 30%;
+          left: 60%;
+          animation-delay: -12s;
+        }
+
+        .bubble-7 {
+          top: 80%;
+          right: 40%;
+          animation-delay: -3s;
+        }
+
+        .bubble-8 {
+          top: 10%;
+          left: 40%;
+          animation-delay: -8s;
+        }
+
+        .bubble-9 {
+          top: 50%;
+          right: 5%;
+          animation-delay: -15s;
+        }
+
+        .bubble-10 {
+          top: 25%;
+          left: 5%;
+          animation-delay: -4s;
+        }
+
+        @keyframes bubbleFloat {
+          0%, 100% {
+            transform: translateY(0) rotate(0deg);
+            opacity: 0.6;
+          }
+          50% {
+            transform: translateY(-20px) rotate(180deg);
+            opacity: 0.8;
+          }
         }
 
         /* Main Content */

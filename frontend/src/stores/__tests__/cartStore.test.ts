@@ -36,8 +36,9 @@ describe('cartStore', () => {
     price: 35.90,
     image: 'https://example.com/spaghetti.jpg',
     category: 1,
-    is_available: true,
-    preparation_time: 30,
+    available: true,
+    stock: 10,
+    prepTime: '30 min',
     ingredients: ['Massa', 'Bacon', 'Ovos'],
     allergens: [],
     is_vegetarian: false,
@@ -52,8 +53,9 @@ describe('cartStore', () => {
     price: 42.00,
     image: 'https://example.com/lasagna.jpg',
     category: 1,
-    is_available: true,
-    preparation_time: 45,
+    available: true,
+    stock: 5,
+    prepTime: '45 min',
     ingredients: ['Massa', 'Carne', 'Molho'],
     allergens: [],
     is_vegetarian: false,
@@ -96,7 +98,7 @@ describe('cartStore', () => {
 
   describe('addItem', () => {
     it('deve adicionar um novo item ao carrinho', () => {
-      const { addItem, items } = useCartStore.getState();
+      const { addItem } = useCartStore.getState();
       
       addItem(mockDish, 1);
       

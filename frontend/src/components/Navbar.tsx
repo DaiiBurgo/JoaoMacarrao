@@ -51,8 +51,8 @@ const Navbar: React.FC<NavbarProps> = ({ cartItemCount = 0 }) => {
           <ul className="navbar-links">
             <li>
               <Link
-                to="/"
-                className={`navbar-link ${isActive('/')}`}
+                to="/menu"
+                className={`navbar-link ${isActive('/menu')}`}
                 onClick={closeMenu}
               >
                 Cardápio
